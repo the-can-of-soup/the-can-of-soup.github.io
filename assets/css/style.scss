@@ -120,6 +120,7 @@ $gray:        $gray-500 !default;
 
 // END CODE BLOCK
 
+
 // BEGIN CODE FROM pages-themes/primer/_sass/primer-support/lib/variables/colors.scss
 
 // @import "color-system.scss";
@@ -191,7 +192,21 @@ $text-white:        $white !default;
 
 // END CODE BLOCK
 
+
+// Overrides for pages-themes/primer/_sass/primer-support/lib/variables/typography.scss
+
+// Font stacks
+// $body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
+$body-font: Input Sans Narrow, sans-serif;
+
+// Monospace font stack
+// $mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace !default;
+$mono-font: Input Mono, Consolas, monospace;
+
+
 @import "{{ site.theme }}";
+
+
 
 .header {
   color: $text-gray-dark;
