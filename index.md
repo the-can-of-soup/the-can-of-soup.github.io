@@ -1,3 +1,3 @@
-Nothing here yet! Check out my [GitHub profile↗](https://github.com/the-can-of-soup) and [PenguinMod Threads Extension](penguinmod/threads_extension/).
-
-_\*crickets\*_
+- [GitHub profile↗](https://github.com/the-can-of-soup)
+- [Software I Use](software_i_use.html)
+- [PenguinMod Threads Extension](penguinmod/threads_extension/)
