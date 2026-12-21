@@ -1,5 +1,5 @@
 ---
-title: Threads Documentation
+header_text: Threads Documentation
 header_url: "/penguinmod/threads_extension/docs/"
 ---
 

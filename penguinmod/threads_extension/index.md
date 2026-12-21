@@ -1,5 +1,6 @@
 ---
 title: Threads
+header_text: Threads
 header_url: "/penguinmod/threads_extension/"
 ---
 [<img src="https://img.shields.io/badge/Documentation-gray?style=for-the-badge">](docs/) {% include repo_badge.md repo="the-can-of-soup/pm_threads" %} {% include penguinmod_profile_badge.md %}
