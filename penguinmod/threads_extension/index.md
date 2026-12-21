@@ -4,6 +4,9 @@ header_url: "/penguinmod/threads_extension/"
 ---
 [<img src="https://img.shields.io/badge/Documentation-gray?style=for-the-badge">](docs/) {% include repo_badge.md repo="the-can-of-soup/pm_threads" %} {% include penguinmod_profile_badge.md %}
 
+[← Back to Home](/)
+
+
 A PenguinMod extension that lets you take full control of the sequencer so you can fix all of those pesky one-frame-off bugs.
 
 URL: [`https://raw.githubusercontent.com/the-can-of-soup/pm_threads/refs/heads/main/soup_threads.js`](https://raw.githubusercontent.com/the-can-of-soup/pm_threads/refs/heads/main/soup_threads.js)<br>
