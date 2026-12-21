@@ -1,4 +1,6 @@
-# Software I Use
+---
+title: Software I Use
+---
 
 Here's a (probably incomplete) list of software that I use.
 
