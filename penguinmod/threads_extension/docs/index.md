@@ -159,7 +159,7 @@ Finally, predicate hat blocks actually fall into two subcategories: edge-activat
 
 Some hat blocks are "restartable" and some are "non-restartable". This determines the behavior when a new thread tries to be created on the hat block's stack, but the target already has a running[^3] thread on that stack.[^10]
 
-If the hat block is restartable, the existing thread becomes orphaned (removed from the thread queue outright) and the new thread takes its place in the queue. The old thread is also considered in "limbo" here, which is a special case of being orphaned where the status is still running, despite the fact that the thread will no longer run due to not being in the queue.
+If the hat block is restartable, the existing thread becomes orphaned (removed from the thread queue outright) and the new thread takes its place in the queue. The old thread is also considered in "limbo" here, which is a special case of being orphaned where the status is still running, despite the fact that the thread will no longer run due to not being in the queue. An interesting case is where the _current_ thread becomes orphaned; in this case, the current step will complete, even though the current thread is no longer in the queue. Also, because it is still stepping, it is not considered limbo in this case.
 
 If the hat block is non-restartable, creating the new thread simply fails.
 
