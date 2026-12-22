@@ -168,8 +168,6 @@ This also applies to predicate hat blocks and executable hat threads; if restart
 
 ### Full Timeline of a Frame
 
-The Threads extension adds a [runtime phase](reference.html#coderuntime-phase-statusformat-vcode--gt-number--string) block to check which of the below phases the engine is currently in.
-
 1. `FRAME_START` phase
     1. Create [executable hat threads](#executable-hat-threads-amp-predicate-steps) for edge-activated predicate hats (and add to end of queue).
     2. Perform predicate steps for edge-activated predicate hats.
@@ -184,6 +182,8 @@ The Threads extension adds a [runtime phase](reference.html#coderuntime-phase-st
         2. Orphan all completed threads and threads with no blocks left to execute.
 4. `FRAME_END` phase
     1. Render the frame to the screen.
+
+The Threads extension adds a [runtime phase](reference.html#coderuntime-phase-statusformat-vcode--gt-number--string) block to check which of the above phases the engine is currently in. The `FRAME_END` phase should never execute user code, so it will only return one of the first three phases in practice.
 
 
 
