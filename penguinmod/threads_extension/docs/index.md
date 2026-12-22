@@ -171,19 +171,19 @@ This also applies to predicate hat blocks and executable hat threads; if restart
 The Threads extension adds a [runtime phase](reference.html#coderuntime-phase-statusformat-vcode--gt-number--string) block to check which of the below phases the engine is currently in.
 
 1. `FRAME_START` phase
-  1. Create [executable hat threads](#executable-hat-threads-amp-predicate-steps) for edge-activated predicate hats (and add to end of queue).
-  2. Perform predicate steps for edge-activated predicate hats.
-  3. Reset ["graphics updated"](#redraw-conditions-graphics-updated-amp-turbo-mode) flag to false.
-  4. Create monitor threads.
+    1. Create [executable hat threads](#executable-hat-threads-amp-predicate-steps) for edge-activated predicate hats (and add to end of queue).
+    2. Perform predicate steps for edge-activated predicate hats.
+    3. Reset ["graphics updated"](#redraw-conditions-graphics-updated-amp-turbo-mode) flag to false.
+    4. Create monitor threads.
 2. `BEFORE_EXECUTE` phase
-  1. Create executable hat threads for *non-*edge-activated predicate hats (and add to end of queue).[^11]
-  2. Perform predicate steps for *non-*edge-activated predicate hats.
+    1. Create executable hat threads for *non-*edge-activated predicate hats (and add to end of queue).[^11]
+    2. Perform predicate steps for *non-*edge-activated predicate hats.
 3. `EXECUTION` phase
-  1. While there are running[^3] threads, the work time has not been exceeded, and graphics updated is false (or turbo mode is on), perform ticks:
-    1. Step each thread in the queue once in order.
-    2. Orphan all completed threads and threads with no blocks left to execute.
+    1. While there are running[^3] threads, the work time has not been exceeded, and graphics updated is false (or turbo mode is on), perform ticks:
+        1. Step each thread in the queue once in order.
+        2. Orphan all completed threads and threads with no blocks left to execute.
 4. `FRAME_END` phase
-  1. Render the frame to the screen.
+    1. Render the frame to the screen.
 
 
 
