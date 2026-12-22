@@ -81,16 +81,16 @@ header_url: "/penguinmod/threads_extension/docs/"
   - [Warp Mode](#warp-mode)
     - [`<warp mode>` -> Boolean](#codeltwarp-modegtcode--gt-boolean)
     - [`[SETBOOLEAN v] warp mode for {SUBSTACK}` -> Undefined](#codesetboolean-v-warp-mode-for-substackcode--gt-undefined)
-  - [Graphics Updated](#codetarget-work-timecode--gt-number)
-    - [`<graphics updated>` -> Boolean](#codetarget-work-timecode--gt-number---boolean)
-    - [`set graphics updated to <VALUE>` -> Undefined](#codelast-measured-frame-timecode--gt-number)
-  - [Timers](#codetarget-work-timecode--gt-number)
-    - [`(target frame time)` -> Number](#codelast-measured-work-timecode--gt-number)
-    - [`(last measured frame time)` -> Number](#codework-timercode--gt-number)
-    - [`(target work time)` -> Number](#codeset-work-timer-to-timecode--gt-undefined)
-    - [`(last measured work time)` -> Number](#graphics-updated)
-    - [`(work timer)` -> Number](#codeltgraphics-updatedgtcode--gt-boolean)
-    - [`set work timer to [TIME]` -> Undefined](#codeset-graphics-updated-to-ltvaluegtcode--gt-undefined)
+  - [Graphics Updated](#graphics-updated)
+    - [`<graphics updated>` -> Boolean](#codeltgraphics-updatedgtcode--gt-boolean)
+    - [`set graphics updated to <VALUE>` -> Undefined](#codeset-graphics-updated-to-ltvaluegtcode--gt-undefined)
+  - [Timers](#timers)
+    - [`(target frame time)` -> Number](#codetarget-frame-timecode--gt-number)
+    - [`(last measured frame time)` -> Number](#codelast-measured-frame-timecode--gt-number)
+    - [`(target work time)` -> Number](#codetarget-work-timecode--gt-number)
+    - [`(last measured work time)` -> Number](#codelast-measured-work-timecode--gt-number)
+    - [`(work timer)` -> Number](#codework-timercode--gt-number)
+    - [`set work timer to [TIME]` -> Undefined](#codeset-work-timer-to-timecode--gt-undefined)
 - [Menus](#menus)
     - [Get Index](#get-index)
     - [Insert Index](#insert-index)
@@ -481,7 +481,7 @@ Returns `true` if `THREAD` is an "executable hat thread".
 
 An executable hat thread is a thread that was started before the [execution phase](#coderuntime-phase-statusformat-vcode--gt-number--string) (i.e. before the first tick of the frame) in order to prematurely evaluate the predicate (condition) of a hat block.
 
-Executable hat threads are created for all scripts whose hat blocks have the `Scratch.BlockType.HAT` block type (not the `Scratch.BlockType.EVENT` one) every frame before the execution phase (except if the extension standard is disobeyed as explained below). These threads are always moved to the end of the [threads array](#codethreadscode--gt-arraythread) upon creation.
+Executable hat threads are created for all scripts with a predicate hat block[^14] (not an event hat block) every frame before the execution phase (except if the extension standard is disobeyed as explained below). These threads are always moved to the end of the [threads array](#codethreadscode--gt-arraythread) upon creation.
 
 Immediately after creation, all executable hat threads trigger a [predicate step](#codeltthis-is-a-predicate-stepgtcode--gt-boolean) on themselves.
 
@@ -879,7 +879,7 @@ Returns the current "runtime phase" formatted as specified by `STATUSFORMAT`. He
 | 3       | Execution        | `EXECUTION`      | The first step of the first tick of the frame is about to happen or has already happened. |
 | 4       | Frame end        | `FRAME_END`      | All ticks this frame have executed.*                                                      |
 
-*This should never be returned in practice.
+\*This should never be returned in practice.
 
 <details>
   <summary>Internal behavior</summary>
@@ -926,6 +926,36 @@ Enables or disables [warp mode](#codeltwarp-modegtcode--gt-boolean) for `SUBSTAC
   <summary>Internal behavior</summary>
 
   At JS compile time, writes `compiler.isWarp` before compiling `SUBSTACK`, then restores it to its previous state.
+</details>
+
+
+
+## Graphics Updated
+
+### `<graphics updated>` -> Boolean
+<img src="assets/blocks/graphics_updated.png">
+
+Returns the current state of the "graphics-updated" flag as mentioned [here↗](https://www.rokcoder.com/tips/inner-workings.html).
+
+Will always be `false` at the start of the tick, but certain blocks that update visuals will enable the flag. If the flag is `true` at the end of the tick, the engine will sleep until the end of the frame time and then render (instead of running more ticks until the end of the frame time).
+
+<details>
+  <summary>Internal behavior</summary>
+  
+  Reads `runtime.redrawRequested`.
+</details>
+
+### `set graphics updated to <VALUE>` -> Undefined
+<img src="assets/blocks/set_graphics_updated_to.png">
+
+Sets the "graphics-updated" flag as mentioned [here↗](https://www.rokcoder.com/tips/inner-workings.html).
+
+The behavior and effects of this flag are described under [`<graphics updated>`](#codetarget-work-timecode--gt-number---boolean).
+
+<details>
+  <summary>Internal behavior</summary>
+  
+  Writes `runtime.redrawRequested`.
 </details>
 
 
@@ -1000,36 +1030,6 @@ Overrides the [work timer](#codeltgraphics-updatedgtcode--gt-boolean) by setting
 
 
 
-## Graphics Updated
-
-### `<graphics updated>` -> Boolean
-<img src="assets/blocks/graphics_updated.png">
-
-Returns the current state of the "graphics-updated" flag as mentioned [here↗](https://www.rokcoder.com/tips/inner-workings.html).
-
-Will always be `false` at the start of the tick, but certain blocks that update visuals will enable the flag. If the flag is `true` at the end of the tick, the engine will sleep until the end of the frame time and then render (instead of running more ticks until the end of the frame time).
-
-<details>
-  <summary>Internal behavior</summary>
-  
-  Reads `runtime.redrawRequested`.
-</details>
-
-### `set graphics updated to <VALUE>` -> Undefined
-<img src="assets/blocks/set_graphics_updated_to.png">
-
-Sets the "graphics-updated" flag as mentioned [here↗](https://www.rokcoder.com/tips/inner-workings.html).
-
-The behavior and effects of this flag are described under [`<graphics updated>`](#codetarget-work-timecode--gt-number---boolean).
-
-<details>
-  <summary>Internal behavior</summary>
-  
-  Writes `runtime.redrawRequested`.
-</details>
-
-
-
 # Menus
 
 ### Get Index
@@ -1048,7 +1048,7 @@ _Type: **Number Textbox**_
 | next index*                 | Gets the thread after the active thread in the threads array.                          |
 | (you can put an index here) | _Sets the textbox to `1` when selected._                                               |
 
-*This item will not appear for _absolute get index_ menus.
+\*This item will not appear for _absolute get index_ menus.
 
 The value can be overridden by an integer from `0` to the length of the [threads array](#codethreadscode--gt-arraythread) (inclusive). For the value `0`, the behavior of `end` is used. Otherwise, the value is interpreted as a 1-based index.
 
@@ -1072,7 +1072,7 @@ _Type: **Number Textbox**_
 | after active*               | Inserts the thread(s) after the active thread in the threads array.                          |
 | (you can put an index here) | _Sets the textbox to `1` when selected._                                                     |
 
-*This item will not appear for _absolute insert index_ menus.
+\*This item will not appear for _absolute insert index_ menus.
 
 The value can be overridden by an integer from `0` to the length of the [threads array](#codethreadscode--gt-arraythread) + 1 (inclusive). For the value `0`, the behavior of `after end` is used. Otherwise, the value is interpreted as a 1-based index; the operation will insert the thread(s) **before the specified index**.
 
@@ -1146,3 +1146,5 @@ _Type: **Static**_
 [^12]: Yield blocks in this extension and also possibly in other extensions will not have their yields suppressed. However, you can be confident that all yields in vanilla (non-extension) blocks are suppressed.
 
 [^13]: This is currently unconfirmed.
+
+[^14]: A "predicate hat" block is a block with the internal block type `Scratch.BlockType.HAT`; an "event hat" block has the type `Scratch.BlockType.EVENT`.
