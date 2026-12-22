@@ -176,8 +176,8 @@ The Threads extension adds a [runtime phase](reference.html#coderuntime-phase-st
     3. Reset ["graphics updated"](#redraw-conditions-graphics-updated-amp-turbo-mode) flag to false.
     4. Create monitor threads.
 2. `BEFORE_EXECUTE` phase
-    1. Create executable hat threads for *non-*edge-activated predicate hats (and add to end of queue).[^11]
-    2. Perform predicate steps for *non-*edge-activated predicate hats.
+    1. Create executable hat threads for <i>non-</i>edge-activated predicate hats (and add to end of queue).[^11]
+    2. Perform predicate steps for <i>non-</i>edge-activated predicate hats.
 3. `EXECUTION` phase
     1. While there are running[^3] threads, the work time has not been exceeded, and graphics updated is false (or turbo mode is on), perform ticks:
         1. Step each thread in the queue once in order.
