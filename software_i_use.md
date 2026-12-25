@@ -24,6 +24,7 @@ Here's a (probably incomplete) list of software that I use.
 - Notification daemon: [mako↗](https://github.com/emersion/mako)
 - Display/login manager: [Ly↗](https://codeberg.org/fairyglade/ly)
 - Lock screen: [hyprlock↗](https://github.com/hyprwm/hyprlock)
+- Clipboard manager: [clipse↗](https://github.com/savedra1/clipse) and [wl-clip-persist↗](https://github.com/Linus789/wl-clip-persist)
 - Blue light filter: [hyprsunset↗](https://github.com/hyprwm/hyprsunset)
 - Idle daemon: [hypridle↗](https://github.com/hyprwm/hypridle)
 - Network manager UI: [nm-applet↗](https://archlinux.org/packages/extra/x86_64/network-manager-applet/)
